@@ -6,7 +6,7 @@
 
 I co-founded **[Ashlr](https://ashlr.ai)**, a forward-deployed engineering team. We build software inside real operations, then open-source the tools we wish we’d had while building it.
 
-**[Ashlr ↗](https://ashlr.ai)** · **[Open source ↗](https://ashlr.ai/open-source)** · **[LinkedIn ↗](https://www.linkedin.com/in/mason-wyatt-932400201/)** · **[X ↗](https://x.com/masonwyatt23)**
+**[Ashlr ↗](https://ashlr.ai)** · **[Open source ↗](https://ashlr.ai/open-source)** · **[LinkedIn ↗](https://www.linkedin.com/in/mason-wyatt-932400201/)** · **[X ↗](https://x.com/masonwyatt23)** · **[Instagram ↗](https://www.instagram.com/mason_engineers/)** · **[TikTok ↗](https://www.tiktok.com/@masonengineers)**
 
 <a href="https://github.com/masonwyatt23?tab=followers"><img src="https://img.shields.io/github/followers/masonwyatt23?style=flat-square&amp;logo=github&amp;label=Follow%20Mason&amp;color=2563eb" alt="Mason’s GitHub followers" /></a>
 
