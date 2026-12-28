@@ -12,18 +12,37 @@ I co-founded **[Ashlr](https://ashlr.ai)**, a forward-deployed engineering team.
 
 ## What I’m building
 
-<a href="https://github.com/ashlrai/phantom"><img src="./assets/profile/phantom-workbench.svg" width="36" align="right" alt="" /></a>
+<a href="https://spoolsf.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/brand/spool-lockup-dark.svg" />
+    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/brand/spool-lockup.svg" width="220" alt="Spool" />
+  </picture>
+</a>
 
-**[Phantom](https://github.com/ashlrai/phantom)** is our open-source workbench for coding agents. Bring the agents and machines you already use, organize their work in one place, and see what shipped, what’s blocked, and why.
+**[Spool](https://github.com/ashlrai/spool)** is our free, open-source software factory. It brings the coding agents, models, computers and resources you already have into one system that distributes work, verifies results, learns from outcomes and keeps improving.
 
-The direction I care most about: make an agent fleet as easy to understand as one good collaborator, without hiding what it did or giving it unchecked authority.
+The mission is to make engineering capacity compound: unify compute and resources over time, build the best systems we can, and make the underlying work inspectable. I'm building it for independent engineers, small teams and the largest engineering organizations in the world.
 
-**[Try Phantom](https://phm.dev)** · **[Read the quickstart](https://github.com/ashlrai/phantom/blob/master/docs/QUICKSTART.md)** · **[Contribute](https://github.com/ashlrai/phantom/blob/master/docs/CONTRIBUTE-WITH-AN-AGENT.md)**
+**[Explore Spool ↗](https://spoolsf.com)** · **[Get the app ↗](https://spoolsf.com/#get)** · **[Read the code ↗](https://github.com/ashlrai/spool)** · **[Join Discord ↗](https://discord.gg/rtBcPuDJxG)**
+
+[![Star Spool on GitHub](https://img.shields.io/github/stars/ashlrai/spool?style=flat-square&logo=github&label=Star%20Spool&color=535ed5)](https://github.com/ashlrai/spool) [![MIT licensed](https://img.shields.io/badge/license-MIT-535ed5?style=flat-square)](https://github.com/ashlrai/spool/blob/main/LICENSE)
+
+<a href="https://github.com/ashlrai/spool">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-still-dark.svg" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-still.svg" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-teaser-dark.svg" />
+    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-teaser.svg" width="560" alt="Illustrative Spool software factory, with coding and persistent agents circulating around the infinity loop." />
+  </picture>
+</a>
+
+<sub>Illustrative factory, not live telemetry.</sub>
 
 ### Tools we use and share
 
 | Project | What it helps with |
 | :--- | :--- |
+| <img src="https://raw.githubusercontent.com/ashlrai/spool/main/brand/spool-mark.svg" width="20" height="20" alt="" /> **[Spool](https://github.com/ashlrai/spool)** | Unified, verified software factory for agents, models, compute and resources. |
 | <img src="./assets/profile/phantom-workbench.svg" width="20" height="20" alt="" /> **[Phantom](https://github.com/ashlrai/phantom)**<br />[![Phantom GitHub stars](https://img.shields.io/github/stars/ashlrai/phantom?style=flat-square&label=stars&color=2563eb)](https://github.com/ashlrai/phantom) | Run and review work across coding agents. |
 | <img src="./assets/profile/phantom.svg" width="20" height="20" alt="" /> **[Phantom Secrets](https://github.com/ashlrai/phantom-secrets)**<br />[![Phantom Secrets GitHub stars](https://img.shields.io/github/stars/ashlrai/phantom-secrets?style=flat-square&label=stars&color=2563eb)](https://github.com/ashlrai/phantom-secrets) | Let supported workflows use credentials without putting their values in agent context. |
 | <img src="./assets/profile/locus.svg" width="20" height="20" alt="" /> **[Locus](https://github.com/ashlrai/locus)**<br />[![Locus GitHub stars](https://img.shields.io/github/stars/ashlrai/locus?style=flat-square&label=stars&color=2563eb)](https://github.com/ashlrai/locus) | Keep a coding agent on the intended account. |
@@ -35,6 +54,6 @@ The direction I care most about: make an agent fleet as easy to understand as on
 
 ## Let’s build something
 
-Found a rough edge in an agent workflow? [Open an issue](https://github.com/ashlrai/phantom/issues/new/choose) and tell us what you were trying to do. That’s often more useful than a feature request alone.
+Found a rough edge in an agent workflow? [Open an issue](https://github.com/ashlrai/spool/issues/new/choose) and tell us what you were trying to do. That’s often more useful than a feature request alone.
 
 For engineering work or collaboration: **[mason@ashlr.ai](mailto:mason@ashlr.ai)**.
