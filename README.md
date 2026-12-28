@@ -1,59 +1,85 @@
 <p align="center">
-  <a href="https://ashlr.ai"><img src="./assets/profile/mason-wyatt.svg" width="880" alt="Mason Wyatt, co-founder and CEO at Ashlr" /></a>
+  <a href="https://ashlr.ai"><img src="./assets/profile/hero.svg" width="900" alt="Mason Wyatt · Co-founder and CEO at Ashlr. Engineering that compounds." /></a>
 </p>
 
-# Hey, I’m Mason.
+<p align="center">
+  <a href="https://ashlr.ai"><b>Ashlr.ai</b></a> ·
+  <a href="https://spoolsf.com"><b>Spool</b></a> ·
+  <a href="https://www.linkedin.com/in/mason-wyatt-932400201/">LinkedIn</a> ·
+  <a href="https://x.com/masonwyatt23">X</a> ·
+  <a href="https://www.instagram.com/mason_engineers/">Instagram</a> ·
+  <a href="https://www.tiktok.com/@masonengineers">TikTok</a>
+</p>
 
-I co-founded **[Ashlr](https://ashlr.ai)**, a forward-deployed engineering team. We build software inside real operations, then open-source the tools we wish we’d had while building it.
+I'm Mason, co-founder and CEO of **[Ashlr](https://ashlr.ai)**. We're a US-based, founder-led forward-deployed engineering team. We work alongside operators to build real production software, and turn what we learn into better open-source engineering infrastructure.
 
-**[Ashlr ↗](https://ashlr.ai)** · **[Open source ↗](https://ashlr.ai/open-source)** · **[LinkedIn ↗](https://www.linkedin.com/in/mason-wyatt-932400201/)** · **[X ↗](https://x.com/masonwyatt23)** · **[Instagram ↗](https://www.instagram.com/mason_engineers/)** · **[TikTok ↗](https://www.tiktok.com/@masonengineers)**
+## The flywheel
 
-<a href="https://github.com/masonwyatt23?tab=followers"><img src="https://img.shields.io/github/followers/masonwyatt23?style=flat-square&amp;logo=github&amp;label=Follow%20Mason&amp;color=2563eb" alt="Mason’s GitHub followers" /></a>
+**Client delivery → reusable engineering → open source → better client delivery.**
 
-## What I’m building
+| In the field | In the factory | In the open |
+| :--- | :--- | :--- |
+| Solve real problems alongside teams. | Turn recurring problems into tested, reusable improvements. | Invite engineers to inspect, contribute and improve the tooling. |
+
+Every turn of the flywheel should improve the next. We share reusable infrastructure, never client code or data. Our [client work](https://ashlr.ai) and [open-source projects](https://ashlr.ai/open-source) are two sides of the same mission.
+
+## Building Spool
 
 <a href="https://spoolsf.com">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/brand/spool-lockup-dark.svg" />
-    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/brand/spool-lockup.svg" width="220" alt="Spool" />
+    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/brand/spool-lockup.svg" width="250" alt="Spool" />
   </picture>
 </a>
 
-**[Spool](https://github.com/ashlrai/spool)** is our free, open-source software factory. It brings the coding agents, models, computers and resources you already have into one system that distributes work, verifies results, learns from outcomes and keeps improving.
+**[Spool](https://github.com/ashlrai/spool)** is a free, open-source software factory. It unifies agents, models, compute and resources, coordinates the work, and retains outcomes supported by checks. The project is designed around an agent-native, continuously improving engineering loop, rather than a collection of disconnected coding-agent sessions.
 
-The mission is to make engineering capacity compound: unify compute and resources over time, build the best systems we can, and make the underlying work inspectable. I'm building it for independent engineers, small teams and the largest engineering organizations in the world.
+The goal is to maximize the value of verified work over time, not the number of prompts or commits.
 
-**[Explore Spool ↗](https://spoolsf.com)** · **[Get the app ↗](https://spoolsf.com/#get)** · **[Read the code ↗](https://github.com/ashlrai/spool)** · **[Join Discord ↗](https://discord.gg/rtBcPuDJxG)**
+[![Star Spool on GitHub](https://img.shields.io/github/stars/ashlrai/spool?style=for-the-badge&logo=github&label=Star%20Spool&color=535ed5)](https://github.com/ashlrai/spool) [![MIT license](https://img.shields.io/badge/license-MIT-535ed5?style=for-the-badge)](https://github.com/ashlrai/spool/blob/main/LICENSE)
 
-[![Star Spool on GitHub](https://img.shields.io/github/stars/ashlrai/spool?style=flat-square&logo=github&label=Star%20Spool&color=535ed5)](https://github.com/ashlrai/spool) [![MIT licensed](https://img.shields.io/badge/license-MIT-535ed5?style=flat-square)](https://github.com/ashlrai/spool/blob/main/LICENSE)
+**[Get Spool ↗](https://spoolsf.com/#get)** · **[Explore the software factory ↗](https://spoolsf.com)** · **[Join Discord ↗](https://discord.gg/rtBcPuDJxG)**
 
 <a href="https://github.com/ashlrai/spool">
   <picture>
     <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-still-dark.svg" />
     <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-still.svg" />
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-teaser-dark.svg" />
-    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-teaser.svg" width="560" alt="Illustrative Spool software factory, with coding and persistent agents circulating around the infinity loop." />
+    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-teaser.svg" width="900" alt="Illustrative Spool factory: coding and persistent agents moving around the verified-work loop." />
   </picture>
 </a>
 
-<sub>Illustrative factory, not live telemetry.</sub>
+<sub>Illustrative factory, not live metrics.</sub>
 
-### Tools we use and share
+<a href="https://github.com/ashlrai/spool">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-live-dark.webp" />
+    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-live.webp" width="900" alt="Spool desktop app showing the live work overview for an example factory." />
+  </picture>
+</a>
 
-| Project | What it helps with |
+<sub>Desktop app capture with an example factory. See the [capture notes](https://github.com/ashlrai/spool/blob/main/docs/images/readme-capture.md).</sub>
+
+## Building in the open
+
+<a href="https://github.com/orgs/ashlrai/repositories"><img src="./assets/profile/community.svg" width="900" alt="Current measured Ashlr GitHub stars, Spool stars, repository count, and observed star history." /></a>
+
+<sub>Updated daily from GitHub’s public API. Counts sum stars across non-archived, non-fork public Ashlr repositories, not unique people. [Raw observed history](./assets/profile/stars-history.json) · [Spool star history](https://star-history.com/#ashlrai/spool&amp;Date).</sub>
+
+| Project | What it improves |
 | :--- | :--- |
-| <img src="https://raw.githubusercontent.com/ashlrai/spool/main/brand/spool-mark.svg" width="20" height="20" alt="" /> **[Spool](https://github.com/ashlrai/spool)** | Unified, verified software factory for agents, models, compute and resources. |
-| <img src="./assets/profile/phantom-workbench.svg" width="20" height="20" alt="" /> **[Phantom](https://github.com/ashlrai/phantom)**<br />[![Phantom GitHub stars](https://img.shields.io/github/stars/ashlrai/phantom?style=flat-square&label=stars&color=2563eb)](https://github.com/ashlrai/phantom) | Run and review work across coding agents. |
-| <img src="./assets/profile/phantom.svg" width="20" height="20" alt="" /> **[Phantom Secrets](https://github.com/ashlrai/phantom-secrets)**<br />[![Phantom Secrets GitHub stars](https://img.shields.io/github/stars/ashlrai/phantom-secrets?style=flat-square&label=stars&color=2563eb)](https://github.com/ashlrai/phantom-secrets) | Let supported workflows use credentials without putting their values in agent context. |
-| <img src="./assets/profile/locus.svg" width="20" height="20" alt="" /> **[Locus](https://github.com/ashlrai/locus)**<br />[![Locus GitHub stars](https://img.shields.io/github/stars/ashlrai/locus?style=flat-square&label=stars&color=2563eb)](https://github.com/ashlrai/locus) | Keep a coding agent on the intended account. |
-| <img src="./assets/profile/lexicon.svg" width="20" height="20" alt="" /> **[Lexicon](https://github.com/ashlrai/lexicon)** | Keep your names and technical vocabulary intact when you dictate. |
-| <img src="./assets/profile/plugin.svg" width="20" height="20" alt="" /> **[Ashlr Plugin](https://github.com/ashlrai/ashlr-plugin)** | Get compact tool output so agents spend less context on noise. |
-| <img src="./assets/profile/stack.svg" width="20" height="20" alt="" /> **[Ashlr Stack](https://github.com/ashlrai/ashlr-stack)** | Set up development services from a CLI or an agent. |
+| <img src="https://raw.githubusercontent.com/ashlrai/spool/main/brand/spool-mark.svg" width="20" height="20" alt="" /> **[Spool](https://github.com/ashlrai/spool)** | Unified software factory |
+| <img src="./assets/profile/phantom-workbench.svg" width="20" height="20" alt="" /> **[Phantom](https://github.com/ashlrai/phantom)** | Agent workbench and predecessor to Spool |
+| <img src="./assets/profile/phantom.svg" width="20" height="20" alt="" /> **[Phantom Secrets](https://github.com/ashlrai/phantom-secrets)** | Credential handling for supported agent workflows |
+| <img src="./assets/profile/locus.svg" width="20" height="20" alt="" /> **[Locus](https://github.com/ashlrai/locus)** | Keep agents on the intended account |
+| <img src="./assets/profile/lexicon.svg" width="20" height="20" alt="" /> **[Lexicon](https://github.com/ashlrai/lexicon)** | Make dictation understand names and technical vocabulary |
+| <img src="./assets/profile/plugin.svg" width="20" height="20" alt="" /> **[Ashlr Plugin](https://github.com/ashlrai/ashlr-plugin)** | Compact tool output and context efficiency |
+| <img src="./assets/profile/stack.svg" width="20" height="20" alt="" /> **[Ashlr Stack](https://github.com/ashlrai/ashlr-stack)** | Development service setup |
 
-[Browse the full toolkit and current GitHub metrics ↗](https://ashlr.ai/open-source) · [See the organization on GitHub ↗](https://github.com/ashlrai)
+[Explore all Ashlr open-source repositories ↗](https://github.com/ashlrai)
 
-## Let’s build something
+## Let's build
 
-Found a rough edge in an agent workflow? [Open an issue](https://github.com/ashlrai/spool/issues/new/choose) and tell us what you were trying to do. That’s often more useful than a feature request alone.
+If you're building something ambitious, want to contribute to Spool, or want a forward-deployed engineering team to work with you, I'd love to hear from you.
 
-For engineering work or collaboration: **[mason@ashlr.ai](mailto:mason@ashlr.ai)**.
+**[mason@ashlr.ai](mailto:mason@ashlr.ai)** · **[Follow me on GitHub](https://github.com/masonwyatt23?tab=followers)**

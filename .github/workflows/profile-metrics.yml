@@ -1,0 +1,37 @@
+name: Public profile metrics
+
+on:
+  schedule:
+    - cron: '23 11 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: public-profile-metrics
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.repository == 'masonwyatt23/masonwyatt23'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+      - name: Validate metric logic
+        run: python3 -m unittest discover -s scripts -p 'test_*.py'
+      - name: Refresh observed public metrics
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/update-metrics.py
+      - name: Save changed public snapshots
+        run: |
+          git add assets/profile/community.svg assets/profile/stars-history.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh observed public GitHub stars'
+          git push origin HEAD:main
