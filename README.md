@@ -14,7 +14,7 @@
     </picture>
   </a>
 </p>
-<p align="center"><sub>Original Spool product illustration; historical example, not live fleet telemetry.</sub></p>
+<p align="center"><sub>The original Spool story · December 22, 2026.</sub></p>
 </details>
 
 <p align="center">
