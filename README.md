@@ -2,6 +2,21 @@
   <a href="https://ashlr.ai"><img src="./assets/profile/hero.svg" width="900" alt="Mason Wyatt · Co-founder and CEO at Ashlr. Engineering that compounds." /></a>
 </p>
 
+<details open>
+<summary><b>Spool · Every tool in one loop</b> (hide or show animation)</summary>
+<p align="center">
+  <a href="https://github.com/ashlrai/spool">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/9621fcabc40f2ce237e4837f49fda0f5d30c69af/docs/images/story-still-dark.svg" />
+      <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ashlrai/spool/9621fcabc40f2ce237e4837f49fda0f5d30c69af/docs/images/story-still.svg" />
+      <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/9621fcabc40f2ce237e4837f49fda0f5d30c69af/docs/images/story-dark.svg" />
+      <img src="https://raw.githubusercontent.com/ashlrai/spool/9621fcabc40f2ce237e4837f49fda0f5d30c69af/docs/images/story.svg" width="900" alt="Animated Spool product story: disconnected agent threads become one coordinated software factory, checks prove changes, and the loop continues." />
+    </picture>
+  </a>
+</p>
+<p align="center"><sub>Original Spool product illustration; historical example, not live fleet telemetry.</sub></p>
+</details>
+
 <p align="center">
   <a href="https://ashlr.ai"><b>Ashlr.ai</b></a> ·
   <a href="https://spoolsf.com"><b>Spool</b></a> ·
