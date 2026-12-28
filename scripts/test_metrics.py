@@ -26,6 +26,18 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(m.update_history([first, later], newest), [first, newest])
         with self.assertRaises(ValueError):
             m.update_history([first, newest], first)
+    def test_plain_text_summary(self):
+        row = m.snapshot([repo("spool", 11)], "2026-12-28")
+        text = "before\n<!-- metrics-summary:start -->\nstale\n<!-- metrics-summary:end -->\nafter"
+        updated = m.markdown_summary(text,[row])
+        self.assertIn("First measured snapshot (2026-12-28 UTC)",updated)
+        self.assertIn("11 combined stars",updated)
+        self.assertTrue(updated.startswith("before"))
+        self.assertTrue(updated.endswith("after"))
+        self.assertEqual(m.markdown_summary(updated,[row]),updated)
+        with self.assertRaises(ValueError):
+            m.markdown_summary("bad", [row])
+
     def test_zero_and_nonzero_render(self):
         row = m.snapshot([repo("spool")], "2026-12-28")
         self.assertIn("Tracking starts today", m.chart([row]))

@@ -5,7 +5,7 @@
 <text x="340" y="91" font-size="49" font-weight="700" fill="#a2abff">11</text><text x="340" y="117" font-size="18" fill="#a9b6cd">Spool stars</text>
 <text x="643" y="91" font-size="49" font-weight="700" fill="#f1f4ff">36</text><text x="643" y="117" font-size="18" fill="#a9b6cd">active public repos</text>
 <path d="M36 140H864M460 155V337" stroke="#33415c"/>
-<text x="40" y="170" font-size="17" font-weight="600" fill="#d6def1">Observed star growth</text>
+<text x="40" y="170" font-size="17" font-weight="600" fill="#d6def1">First measured snapshot</text>
 <text x="490" y="170" font-size="17" font-weight="600" fill="#d6def1">Featured repositories</text>
 <path d="M42 183H432M42 253H432M42 323H432" stroke="#28364e" stroke-dasharray="3 6"/>
 <polyline points="42.0,183.0" stroke="#a2abff" stroke-width="3" fill="none"/><circle cx="42.0" cy="183.0" r="4.5" fill="#a2abff"/><polyline points="42.0,307.4" stroke="#5bdcc5" stroke-width="3" fill="none"/><circle cx="42.0" cy="307.4" r="4.5" fill="#5bdcc5"/>

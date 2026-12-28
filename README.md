@@ -42,25 +42,29 @@ The goal is to maximize the value of verified work over time, not the number of 
 
 <a href="https://github.com/ashlrai/spool">
   <picture>
-    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-still-dark.svg" />
-    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-still.svg" />
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-teaser-dark.svg" />
-    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-factory-loop-teaser.svg" width="900" alt="Illustrative Spool factory: coding and persistent agents moving around the verified-work loop." />
+    <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-app-loop-still-dark.png" />
+    <source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-app-loop-still.png" />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-app-loop-dark.gif" />
+    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-app-loop.gif" width="900" alt="Actual Spool Home loop time-lapse with synthetic jobs and owner-local persistent-agent reports." />
   </picture>
 </a>
 
-<sub>Illustrative factory, not live metrics.</sub>
+<sub>Actual application time-lapse with synthetic jobs and owner-local reports, not live metrics.</sub>
 
 <a href="https://github.com/ashlrai/spool">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-live-dark.webp" />
-    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-live.webp" width="900" alt="Spool desktop app showing the live work overview for an example factory." />
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-home-dark.webp" />
+    <img src="https://raw.githubusercontent.com/ashlrai/spool/main/docs/images/readme-home.webp" width="900" alt="Spool Home showing the verified work overview for an example factory." />
   </picture>
 </a>
 
 <sub>Desktop app capture with an example factory. See the [capture notes](https://github.com/ashlrai/spool/blob/main/docs/images/readme-capture.md).</sub>
 
 ## Building in the open
+
+<!-- metrics-summary:start -->
+**First measured snapshot (2026-12-28 UTC):** 99 combined stars across 36 active public Ashlr repositories; Spool: 11 stars.
+<!-- metrics-summary:end -->
 
 <a href="https://github.com/orgs/ashlrai/repositories"><img src="./assets/profile/community.svg" width="900" alt="Current measured Ashlr GitHub stars, Spool stars, repository count, and observed star history." /></a>
 

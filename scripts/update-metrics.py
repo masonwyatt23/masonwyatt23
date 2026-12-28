@@ -86,13 +86,26 @@ def chart(history):
 <text x="340" y="91" font-size="49" font-weight="700" fill="#a2abff">{cur['spool']}</text><text x="340" y="117" font-size="18" fill="#a9b6cd">Spool stars</text>
 <text x="643" y="91" font-size="49" font-weight="700" fill="#f1f4ff">{cur['repositories']}</text><text x="643" y="117" font-size="18" fill="#a9b6cd">active public repos</text>
 <path d="M36 140H864M460 155V337" stroke="#33415c"/>
-<text x="40" y="170" font-size="17" font-weight="600" fill="#d6def1">Observed star growth</text>
+<text x="40" y="170" font-size="17" font-weight="600" fill="#d6def1">{"First measured snapshot" if n==1 else "Observed star growth"}</text>
 <text x="490" y="170" font-size="17" font-weight="600" fill="#d6def1">Featured repositories</text>
 <path d="M42 183H432M42 253H432M42 323H432" stroke="#28364e" stroke-dasharray="3 6"/>
 {line(total,"#a2abff")}{line(spool,"#5bdcc5")}
 <circle cx="43" cy="347" r="4" fill="#a2abff"/><text x="55" y="353" font-size="15" fill="#a9b6cd">Ashlr total</text><circle cx="170" cy="347" r="4" fill="#5bdcc5"/><text x="182" y="353" font-size="15" fill="#a9b6cd">Spool</text>
 {''.join(bars)}<text x="36" y="380" font-size="15" fill="#a9b6cd">{esc(trend_note)}</text>
 </g></svg>"""
+
+
+def markdown_summary(readme, history):
+    current = history[-1]
+    label = "First measured snapshot" if len(history) == 1 else "Latest measured snapshot"
+    line = (f"**{label} ({current['date']} UTC):** {current['total']} combined stars "
+            f"across {current['repositories']} active public Ashlr repositories; Spool: {current['spool']} stars.")
+    start, end = "<!-- metrics-summary:start -->", "<!-- metrics-summary:end -->"
+    if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) > readme.index(end):
+        raise ValueError("Missing or ambiguous public metrics summary markers")
+    front, rest = readme.split(start)
+    _, back = rest.split(end)
+    return front + start + "\n" + line + "\n" + end + back
 
 
 def main():
@@ -102,8 +115,11 @@ def main():
     prior = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     history = update_history(prior, current)
     svg = chart(history)
+    readme = ROOT / "README.md"
+    updated = markdown_summary(readme.read_text(), history)
     HISTORY.write_text(json.dumps(history, indent=2) + "\n")
     (OUT / "community.svg").write_text(svg + "\n")
+    readme.write_text(updated)
 
 
 if __name__ == "__main__":
