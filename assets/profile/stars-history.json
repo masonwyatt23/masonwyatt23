@@ -2,12 +2,12 @@
   {
     "date": "2026-12-28",
     "repositories": 36,
-    "total": 99,
-    "spool": 11,
+    "total": 106,
+    "spool": 17,
     "featured": {
-      "spool": 11,
+      "spool": 17,
       "phantom-secrets": 20,
-      "phantom": 11,
+      "phantom": 12,
       "ashlr-md": 8,
       "ashlr-plugin": 5
     }
