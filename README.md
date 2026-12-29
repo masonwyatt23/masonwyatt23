@@ -83,7 +83,19 @@ The goal is to maximize the value of verified work over time, not the number of 
 
 <a href="https://github.com/orgs/ashlrai/repositories"><img src="./assets/profile/community.svg" width="900" alt="Current measured Ashlr GitHub stars, Spool stars, repository count, and observed star history." /></a>
 
-<sub>Updated daily from GitHub’s public API. Counts sum stars across non-archived, non-fork public Ashlr repositories, not unique people. [Raw observed history](./assets/profile/stars-history.json) · [Spool star history](https://star-history.com/#ashlrai/spool&amp;Date).</sub>
+<sub>Public GitHub metrics refresh every 15 minutes when GitHub Actions runs, keeping one latest observation per UTC day. Counts sum stars across non-archived, non-fork public Ashlr repositories, not unique people. [Raw observed history](./assets/profile/stars-history.json).</sub>
+
+### Spool star history
+
+<a href="https://www.star-history.com/?repos=ashlrai%2Fspool&amp;type=date&amp;legend=top-left">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;theme=dark&amp;legend=top-left">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;legend=top-left">
+    <img src="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;legend=top-left" width="900" alt="Spool GitHub stars over time, from Star History.">
+  </picture>
+</a>
+
+[Current star count](https://spoolsf.com/) · [Star Spool on GitHub](https://github.com/ashlrai/spool)
 
 | Project | What it improves |
 | :--- | :--- |
