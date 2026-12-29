@@ -87,16 +87,17 @@ The goal is to maximize the value of verified work over time, not the number of 
 
 ### Spool star history
 
-<a href="https://github.com/ashlrai/spool/stargazers">
+<a href="https://www.star-history.com/?repos=ashlrai%2Fspool&amp;type=date&amp;legend=top-left">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/numbers/stars-dark.svg">
-    <img src="https://raw.githubusercontent.com/ashlrai/spool/numbers/stars.svg" width="640" alt="Spool stars by observation date, with the latest count and UTC timestamp.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;theme=dark&amp;legend=top-left">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;legend=top-left">
+    <img src="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;legend=top-left" width="800" alt="Spool GitHub stars over time, from Star History.">
   </picture>
 </a>
 
-[Current count on GitHub](https://github.com/ashlrai/spool/stargazers) · [Recorded counts](https://raw.githubusercontent.com/ashlrai/spool/numbers/numbers.json) · [Interactive Star History](https://www.star-history.com/?repos=ashlrai%2Fspool&type=date&legend=top-left)
+[Current count on GitHub](https://github.com/ashlrai/spool/stargazers) · [Recorded counts](https://raw.githubusercontent.com/ashlrai/spool/numbers/numbers.json)
 
-<sub>The chart keeps the last observation each UTC day. Scheduled updates and cached images can lag behind GitHub.</sub>
+<sub>Star History’s chart can lag behind GitHub’s current count.</sub>
 
 | Project | What it improves |
 | :--- | :--- |
