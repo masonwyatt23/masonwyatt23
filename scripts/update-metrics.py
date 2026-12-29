@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Track public Ashlr GitHub stars using daily observed snapshots (no estimates)."""
 import datetime as dt
+import hashlib
 import html
 import json
 import os
@@ -41,7 +42,7 @@ def snapshot(items, date):
     stars = {}
     for repo in public:
         name, count = repo["name"], repo["stargazers_count"]
-        if name in stars or not isinstance(count, int) or count < 0:
+        if name in stars or type(count) is not int or count < 0:
             raise ValueError("Invalid or duplicate repository")
         stars[name] = count
     if "spool" not in stars:
@@ -59,47 +60,91 @@ def update_history(history, current):
     return [unique[key] for key in sorted(unique)]
 
 
+def record(history, current, now):
+    # Keep the measurement time on identical reruns to avoid no-op commits.
+    if history and history[-1].get("observed_at"):
+        previous = history[-1].copy()
+        observed = previous.pop("observed_at")
+        if now < observed:
+            raise ValueError("Refusing a stale reading")
+        if current == previous:
+            return history
+    return update_history(history, dict(current, observed_at=now))
+
+
+def observation_time(row):
+    return row.get("observed_at", row["date"]).replace("T", " ").removesuffix("Z") + " UTC"
+
+
 def chart(history):
     cur = history[-1]
-    esc = html.escape
-    featured = list(cur["featured"].items())
-    n = len(history)
-    scale = max(1, *[row["total"] for row in history])
-    def coord(i, value):
-        return (42 + (i / max(1, n - 1)) * 390, 323 - value * 140 / scale)
-    total = [coord(i, row["total"]) for i, row in enumerate(history)]
-    spool = [coord(i, row["spool"]) for i, row in enumerate(history)]
-    def line(points, color):
-        poly = " ".join(f"{x:.1f},{y:.1f}" for x,y in points)
-        x,y = points[-1]
-        return f'<polyline points="{poly}" stroke="{color}" stroke-width="3" fill="none"/><circle cx="{x:.1f}" cy="{y:.1f}" r="4.5" fill="{color}"/>'
+    featured = sorted(cur["featured"].items(), key=lambda item: -item[1])
+    peak = max(1, *(count for _, count in featured))
     bars = []
-    for i, (name, count) in enumerate(featured):
-        y = 180 + i*30
-        width = count / max(1, *(v for _,v in featured)) * 175
-        bars.append(f'<text x="490" y="{y+13}" font-size="17" fill="#d6def1">{esc(name)}</text><rect x="655" y="{y}" width="175" height="15" rx="7.5" fill="#242e46"/><rect x="655" y="{y}" width="{width:.1f}" height="15" rx="7.5" fill="{"#a2abff" if name=="spool" else "#586a9d"}"/><text x="856" y="{y+13}" text-anchor="end" font-size="17" fill="#f4f6ff">{count}</text>')
-    trend_note = "Tracking starts today; growth appears as snapshots accumulate." if n == 1 else f"{history[0]['date']} → {cur['date']} · {n} observed days"
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 400" role="img" aria-labelledby="title desc"><title id="title">Ashlr open-source GitHub stars</title><desc id="desc">{cur['total']} combined stars across {cur['repositories']} active public non-fork repositories; Spool {cur['spool']} stars. Measured {cur['date']} UTC. Not a count of unique people.</desc><rect width="900" height="400" rx="18" fill="#101827"/><rect x=".5" y=".5" width="899" height="399" rx="17.5" fill="none" stroke="#33415c"/>
-<g font-family="system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,sans-serif">
-<text x="36" y="35" font-size="17" font-weight="600" fill="#a3aeff" letter-spacing="2">OPEN SOURCE / COMMUNITY</text><text x="864" y="35" font-size="16" text-anchor="end" fill="#a9b6cd">UTC {cur['date']}</text>
-<text x="36" y="91" font-size="49" font-weight="700" fill="#f1f4ff">{cur['total']}</text><text x="36" y="117" font-size="18" fill="#a9b6cd">combined stars</text>
-<text x="340" y="91" font-size="49" font-weight="700" fill="#a2abff">{cur['spool']}</text><text x="340" y="117" font-size="18" fill="#a9b6cd">Spool stars</text>
-<text x="643" y="91" font-size="49" font-weight="700" fill="#f1f4ff">{cur['repositories']}</text><text x="643" y="117" font-size="18" fill="#a9b6cd">active public repos</text>
-<path d="M36 140H864M460 155V337" stroke="#33415c"/>
-<text x="40" y="170" font-size="17" font-weight="600" fill="#d6def1">{"First measured snapshot" if n==1 else "Observed star growth"}</text>
-<text x="490" y="170" font-size="17" font-weight="600" fill="#d6def1">Featured repositories</text>
-<path d="M42 183H432M42 253H432M42 323H432" stroke="#28364e" stroke-dasharray="3 6"/>
-{line(total,"#a2abff")}{line(spool,"#5bdcc5")}
-<circle cx="43" cy="347" r="4" fill="#a2abff"/><text x="55" y="353" font-size="15" fill="#a9b6cd">Ashlr total</text><circle cx="170" cy="347" r="4" fill="#5bdcc5"/><text x="182" y="353" font-size="15" fill="#a9b6cd">Spool</text>
-{''.join(bars)}<text x="36" y="380" font-size="15" fill="#a9b6cd">{esc(trend_note)}</text>
+    for index, (name, count) in enumerate(featured):
+        y = 126 + index * 52
+        width = 356 * count / peak
+        color = "gold" if name == "spool" else "iris"
+        bars.append(f"""<g transform="translate(500 {y})">
+<text font-size="21" font-weight="550">{html.escape(name)}</text>
+<text x="356" text-anchor="end" font-size="22" font-weight="700">{count:,}</text>
+<rect y="12" width="356" height="7" rx="3.5" fill="#293754"/>
+<rect y="12" width="{width:.2f}" height="7" rx="3.5" fill="url(#{color})"/>
+</g>""")
+    note = "Tracking starts today"
+    if len(history) > 1:
+        prior = history[-2]
+        total = cur["total"] - prior["total"]
+        spool = cur["spool"] - prior["spool"]
+        note = f'Since {prior["date"]}   ·   Ashlr {total:+,}   ·   Spool {spool:+,}'
+    size = min(105, 440 // len(f'{cur["total"]:,}'))
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 454" role="img" aria-labelledby="title desc">
+<title id="title">Ashlr on GitHub</title>
+<desc id="desc">{cur['total']} stars across {cur['repositories']} active public repositories, including {cur['spool']} for Spool. Observed {observation_time(cur)}. {note}.</desc>
+<defs>
+  <linearGradient id="sky" x2="1" y2="1"><stop stop-color="#101b34"/><stop offset="1" stop-color="#090f20"/></linearGradient>
+  <radialGradient id="glow"><stop stop-color="#434ab1" stop-opacity=".48"/><stop offset="1" stop-color="#434ab1" stop-opacity="0"/></radialGradient>
+  <linearGradient id="iris"><stop stop-color="#6570de"/><stop offset="1" stop-color="#a6baff"/></linearGradient>
+  <linearGradient id="gold"><stop stop-color="#f59d42"/><stop offset="1" stop-color="#ffe39a"/></linearGradient>
+</defs>
+<rect width="900" height="454" rx="24" fill="url(#sky)"/>
+<ellipse cx="236" cy="221" rx="236" ry="218" fill="url(#glow)"/>
+<g font-family="system-ui, -apple-system, sans-serif" fill="#f4f6ff">
+<path d="M42 21l5.1 10.2 11.3 1.7-8.2 8 2 11.2L42 46.8l-10.2 5.3 2-11.2-8.2-8 11.3-1.7z" fill="url(#gold)"/>
+<text x="74" y="44" font-size="21" font-weight="700" letter-spacing="2">ASHLR ON GITHUB</text>
+<text x="856" y="44" font-size="19" fill="#bdc9ea" text-anchor="end">{observation_time(cur)}</text>
+<path d="M37 72H863M37 390H863" stroke="#33405e"/>
+<g fill="none" stroke="#8498ff">
+  <circle cx="232" cy="231" r="131" opacity=".22"/>
+  <circle cx="232" cy="231" r="143" opacity=".35" stroke-dasharray="2 9"/>
+  <ellipse cx="232" cy="231" rx="201" ry="95" transform="rotate(-20 232 231)" opacity=".48"/>
+  <ellipse cx="232" cy="231" rx="195" ry="120" transform="rotate(19 232 231)" opacity=".22"/>
+</g>
+<g fill="#ffdc85">
+  <path d="M382 114q1 14 15 15-14 1-15 15-1-14-15-15 14-1 15-15M83 296q1 10 11 11-10 1-11 11-1-10-11-11 10-1 11-11"/>
+  <circle cx="55" cy="183" r="2.6"/><circle cx="320" cy="338" r="3"/>
+</g>
+<g fill="#a5b9ff"><circle cx="158" cy="123" r="4"/><circle cx="421" cy="225" r="3"/><circle cx="111" cy="347" r="2"/><circle cx="66" cy="233" r="2"/></g>
+<g text-anchor="middle">
+  <text x="232" y="239" font-size="{size}" font-weight="750" letter-spacing="-3">{cur['total']:,}</text>
+  <text x="232" y="275" font-size="24" font-weight="600" fill="#ffe19b">combined stars</text>
+  <text x="232" y="303" font-size="18" fill="#c0ccef">{cur['repositories']:,} active public repos</text>
+</g>
+<text x="500" y="96" font-size="15" letter-spacing="2" font-weight="650" fill="#aab9ec">FEATURED PROJECTS</text>
+{''.join(bars)}
+<text x="450" y="430" text-anchor="middle" font-size="20" font-weight="550" fill="#d4ddff">{note}</text>
 </g></svg>"""
 
 
-def markdown_summary(readme, history):
+def markdown_summary(readme, history, svg=None):
     current = history[-1]
     label = "First measured snapshot" if len(history) == 1 else "Latest measured snapshot"
-    line = (f"**{label} ({current['date']} UTC):** {current['total']} combined stars "
-            f"across {current['repositories']} active public Ashlr repositories; Spool: {current['spool']} stars.")
+    version = hashlib.sha256(((svg or chart(history)) + "\n").encode()).hexdigest()[:12]
+    image = f"https://raw.githubusercontent.com/masonwyatt23/masonwyatt23/main/assets/profile/community.svg?v={version}"
+    line = (f"**{label} ({observation_time(current)})** · {current['total']:,} combined stars "
+            f"across {current['repositories']:,} public Ashlr projects, including {current['spool']:,} for Spool.\n\n"
+            f'<a href="https://github.com/orgs/ashlrai/repositories"><img src="{image}" width="900" '
+            'alt="Ashlr stars by featured project and change since the previous observation." /></a>')
     start, end = "<!-- metrics-summary:start -->", "<!-- metrics-summary:end -->"
     if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(start) > readme.index(end):
         raise ValueError("Missing or ambiguous public metrics summary markers")
@@ -109,14 +154,14 @@ def markdown_summary(readme, history):
 
 
 def main():
-    date = dt.datetime.now(dt.timezone.utc).date().isoformat()
     entries = json.loads(Path(sys.argv[1]).read_text()) if len(sys.argv) > 1 else repos()
-    current = snapshot(entries, date)
+    now = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    current = snapshot(entries, now[:10])
     prior = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
-    history = update_history(prior, current)
+    history = record(prior, current, now)
     svg = chart(history)
     readme = ROOT / "README.md"
-    updated = markdown_summary(readme.read_text(), history)
+    updated = markdown_summary(readme.read_text(), history, svg)
     HISTORY.write_text(json.dumps(history, indent=2) + "\n")
     (OUT / "community.svg").write_text(svg + "\n")
     readme.write_text(updated)

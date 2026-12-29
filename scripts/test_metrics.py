@@ -1,3 +1,4 @@
+import hashlib
 import importlib.util
 from pathlib import Path
 import unittest
@@ -44,6 +45,41 @@ class MetricsTests(unittest.TestCase):
         ET.fromstring(m.chart([row]))
         later = m.snapshot([repo("spool", 2)], "2026-12-29")
         ET.fromstring(m.chart([row,later]))
+
+
+    def test_refresh_only_publishes_changes_or_new_days(self):
+        row = m.snapshot([repo("spool", 9)], "2026-12-28")
+        before = m.record([], row, "2026-12-28T15:01:02Z")
+        # A rerun must not create a timestamp-only commit.
+        self.assertEqual(before, m.record(before, row, "2026-12-28T16:00:00Z"))
+        with self.assertRaises(ValueError):
+            m.record(before, row, "2026-12-28T15:01:01Z")
+        changed = m.snapshot([repo("spool", 8)], "2026-12-28")
+        after = m.record(before, changed, "2026-12-28T17:00:00Z")
+        self.assertEqual(len(after), 1)
+        self.assertEqual(after[0]["spool"], 8)
+        later = m.record(after, dict(changed, date="2026-12-30"), "2026-12-30T01:00:00Z")
+        self.assertEqual([r["date"] for r in later], ["2026-12-28", "2026-12-30"])
+        self.assertEqual(later[0], after[0])
+
+    def test_card_and_summary_share_observation_and_image_version(self):
+        first = m.snapshot([repo("spool", 10)], "2026-12-28")
+        current = m.snapshot([repo("spool", 8), repo("phantom", 4)], "2026-12-30")
+        rows = m.record([first], current, "2026-12-30T01:02:03Z")
+        svg = m.chart(rows)
+        root = ET.fromstring(svg)
+        self.assertIn("Since 2026-12-28", svg)
+        self.assertIn("Ashlr +2", svg)
+        self.assertIn("Spool -2", svg)
+        self.assertFalse(any(el.tag.endswith(("script", "image")) for el in root.iter()))
+        old = "<!-- metrics-summary:start -->old<!-- metrics-summary:end -->"
+        new = m.markdown_summary(old, rows)
+        for result in (svg, new):
+            self.assertIn("2026-12-30 01:02:03 UTC", result)
+        tag = "community.svg?v=" + hashlib.sha256((svg + "\n").encode()).hexdigest()[:12]
+        self.assertIn(tag, new)
+        self.assertNotIn(tag, m.markdown_summary(old, [first]))
+        self.assertEqual(m.markdown_summary(new, rows), new)
 
 if __name__ == "__main__":
     unittest.main()

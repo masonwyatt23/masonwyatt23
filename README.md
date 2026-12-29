@@ -51,7 +51,7 @@ Every turn of the flywheel should improve the next. We share reusable infrastruc
 
 The goal is to maximize the value of verified work over time, not the number of prompts or commits.
 
-[![Star Spool on GitHub](https://img.shields.io/github/stars/ashlrai/spool?style=for-the-badge&logo=github&label=Star%20Spool&color=535ed5)](https://github.com/ashlrai/spool) [![MIT license](https://img.shields.io/badge/license-MIT-535ed5?style=for-the-badge)](https://github.com/ashlrai/spool/blob/main/LICENSE)
+[![Star Spool on GitHub](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fapi.github.com%2Frepos%2Fashlrai%2Fspool&query=%24.stargazers_count&label=Spool%20stars&logo=github&color=535ed5&cacheSeconds=120)](https://github.com/ashlrai/spool) [![MIT license](https://img.shields.io/badge/license-MIT-535ed5?style=for-the-badge)](https://github.com/ashlrai/spool/blob/main/LICENSE)
 
 **[Get Spool ↗](https://spoolsf.com/#get)** · **[Explore the software factory ↗](https://spoolsf.com)** · **[Join Discord ↗](https://discord.gg/rtBcPuDJxG)**
 
@@ -78,24 +78,25 @@ The goal is to maximize the value of verified work over time, not the number of 
 ## Building in the open
 
 <!-- metrics-summary:start -->
-**Latest measured snapshot (2026-12-29 UTC):** 108 combined stars across 36 active public Ashlr repositories; Spool: 19 stars.
+**Latest measured snapshot (2026-12-29 04:37:34 UTC)** · 110 combined stars across 36 public Ashlr projects, including 21 for Spool.
+
+<a href="https://github.com/orgs/ashlrai/repositories"><img src="https://raw.githubusercontent.com/masonwyatt23/masonwyatt23/main/assets/profile/community.svg?v=500ee298c8c7" width="900" alt="Ashlr stars by featured project and change since the previous observation." /></a>
 <!-- metrics-summary:end -->
 
-<a href="https://github.com/orgs/ashlrai/repositories"><img src="./assets/profile/community.svg" width="900" alt="Current measured Ashlr GitHub stars, Spool stars, repository count, and observed star history." /></a>
-
-<sub>Public GitHub metrics refresh every 15 minutes when GitHub Actions runs, keeping one latest observation per UTC day. Counts sum stars across non-archived, non-fork public Ashlr repositories, not unique people. [Raw observed history](./assets/profile/stars-history.json).</sub>
+<sub>Checks are scheduled every 15 minutes. The timestamp changes with the counts or on the first reading of a new UTC day. Totals exclude forks and archived repositories. A person can star more than one project. [Daily observations](./assets/profile/stars-history.json) · [Public repositories](https://github.com/orgs/ashlrai/repositories)</sub>
 
 ### Spool star history
 
-<a href="https://www.star-history.com/?repos=ashlrai%2Fspool&amp;type=date&amp;legend=top-left">
+<a href="https://github.com/ashlrai/spool/stargazers">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;theme=dark&amp;legend=top-left">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;legend=top-left">
-    <img src="https://api.star-history.com/chart?repos=ashlrai/spool&amp;type=date&amp;legend=top-left" width="900" alt="Spool GitHub stars over time, from Star History.">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/ashlrai/spool/numbers/stars-dark.svg">
+    <img src="https://raw.githubusercontent.com/ashlrai/spool/numbers/stars.svg" width="640" alt="Spool stars by observation date, with the latest count and UTC timestamp.">
   </picture>
 </a>
 
-[Current star count](https://spoolsf.com/) · [Star Spool on GitHub](https://github.com/ashlrai/spool)
+[Current count on GitHub](https://github.com/ashlrai/spool/stargazers) · [Recorded counts](https://raw.githubusercontent.com/ashlrai/spool/numbers/numbers.json) · [Interactive Star History](https://www.star-history.com/?repos=ashlrai%2Fspool&type=date&legend=top-left)
+
+<sub>The chart keeps the last observation each UTC day. Scheduled updates and cached images can lag behind GitHub.</sub>
 
 | Project | What it improves |
 | :--- | :--- |
