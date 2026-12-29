@@ -2,7 +2,7 @@ name: Public profile metrics
 
 on:
   schedule:
-    - cron: '23 11 * * *'
+    - cron: '7,22,37,52 * * * *'
   workflow_dispatch:
 
 permissions:
