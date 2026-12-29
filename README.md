@@ -78,7 +78,7 @@ The goal is to maximize the value of verified work over time, not the number of 
 ## Building in the open
 
 <!-- metrics-summary:start -->
-**First measured snapshot (2026-12-28 UTC):** 106 combined stars across 36 active public Ashlr repositories; Spool: 17 stars.
+**Latest measured snapshot (2026-12-29 UTC):** 108 combined stars across 36 active public Ashlr repositories; Spool: 19 stars.
 <!-- metrics-summary:end -->
 
 <a href="https://github.com/orgs/ashlrai/repositories"><img src="./assets/profile/community.svg" width="900" alt="Current measured Ashlr GitHub stars, Spool stars, repository count, and observed star history." /></a>
