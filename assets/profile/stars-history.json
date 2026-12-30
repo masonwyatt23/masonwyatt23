@@ -29,15 +29,15 @@
   {
     "date": "2026-12-30",
     "repositories": 36,
-    "total": 112,
-    "spool": 23,
+    "total": 131,
+    "spool": 41,
     "featured": {
-      "spool": 23,
-      "phantom-secrets": 20,
+      "spool": 41,
+      "phantom-secrets": 21,
       "phantom": 12,
       "ashlr-md": 8,
       "ashlr-plugin": 5
     },
-    "observed_at": "2026-12-30T02:47:22Z"
+    "observed_at": "2026-12-30T09:58:00Z"
   }
 ]
