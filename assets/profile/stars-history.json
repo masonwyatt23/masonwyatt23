@@ -39,5 +39,19 @@
       "ashlr-plugin": 5
     },
     "observed_at": "2026-12-30T22:56:43Z"
+  },
+  {
+    "date": "2026-12-31",
+    "repositories": 36,
+    "total": 194,
+    "spool": 104,
+    "featured": {
+      "spool": 104,
+      "phantom-secrets": 21,
+      "phantom": 12,
+      "ashlr-md": 8,
+      "ashlr-plugin": 5
+    },
+    "observed_at": "2026-12-31T03:37:43Z"
   }
 ]
