@@ -78,9 +78,9 @@ The goal is to maximize the value of verified work over time, not the number of 
 ## Building in the open
 
 <!-- metrics-summary:start -->
-**Latest measured snapshot (2027-01-01 00:21:54 UTC)** · 209 combined stars across 36 public Ashlr projects, including 119 for Spool.
+**Latest measured snapshot (2027-01-01 07:21:09 UTC)** · 211 combined stars across 36 public Ashlr projects, including 120 for Spool.
 
-<a href="https://github.com/orgs/ashlrai/repositories"><img src="https://raw.githubusercontent.com/masonwyatt23/masonwyatt23/main/assets/profile/community.svg?v=fcdb21fafd51" width="900" alt="Ashlr stars by featured project and change since the previous observation." /></a>
+<a href="https://github.com/orgs/ashlrai/repositories"><img src="https://raw.githubusercontent.com/masonwyatt23/masonwyatt23/main/assets/profile/community.svg?v=ff8bac02b158" width="900" alt="Ashlr stars by featured project and change since the previous observation." /></a>
 <!-- metrics-summary:end -->
 
 <sub>Checks are scheduled every 15 minutes. The timestamp changes with the counts or on the first reading of a new UTC day. Totals exclude forks and archived repositories. A person can star more than one project. [Daily observations](./assets/profile/stars-history.json) · [Public repositories](https://github.com/orgs/ashlrai/repositories)</sub>

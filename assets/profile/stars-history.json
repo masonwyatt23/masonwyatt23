@@ -57,15 +57,15 @@
   {
     "date": "2027-01-01",
     "repositories": 36,
-    "total": 209,
-    "spool": 119,
+    "total": 211,
+    "spool": 120,
     "featured": {
-      "spool": 119,
+      "spool": 120,
       "phantom-secrets": 21,
-      "phantom": 12,
+      "phantom": 13,
       "ashlr-md": 8,
       "ashlr-plugin": 5
     },
-    "observed_at": "2027-01-01T00:21:54Z"
+    "observed_at": "2027-01-01T07:21:09Z"
   }
 ]
