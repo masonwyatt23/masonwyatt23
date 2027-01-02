@@ -1,5 +1,8 @@
 import hashlib
 import importlib.util
+import json
+import tempfile
+from unittest.mock import patch
 from pathlib import Path
 import unittest
 import xml.etree.ElementTree as ET
@@ -38,6 +41,34 @@ class MetricsTests(unittest.TestCase):
         self.assertEqual(m.markdown_summary(updated,[row]),updated)
         with self.assertRaises(ValueError):
             m.markdown_summary("bad", [row])
+
+    def test_archive_refresh_leaves_profile_readme_bytes_untouched(self):
+        # Run the actual entry point with synthetic public inventory and no network.
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            out = root / "assets/profile"
+            out.mkdir(parents=True)
+            history = out / "stars-history.json"
+            original = "<p>Minimal profile · Spool</p>\r\n".encode("utf-8")
+            readme = root / "README.md"
+            readme.write_bytes(original)
+            input_file = root / "inventory.json"
+            input_file.write_text(json.dumps([repo("spool", 12), repo("another", 3)]))
+            with patch.object(m, "ROOT", root), patch.object(m, "OUT", out), \
+                    patch.object(m, "HISTORY", history), \
+                    patch.object(m.sys, "argv", ["update-metrics.py", str(input_file)]), \
+                    patch.object(m, "repos", side_effect=AssertionError("Unexpected network collection")):
+                m.main()
+                self.assertEqual(readme.read_bytes(), original)
+                first_history = history.read_bytes()
+                first_card = (out / "community.svg").read_bytes()
+                latest = json.loads(first_history)[-1]
+                self.assertEqual((latest["spool"], latest["total"]), (12, 15))
+                ET.fromstring(first_card)
+                m.main()
+                self.assertEqual(readme.read_bytes(), original)
+                self.assertEqual(history.read_bytes(), first_history)
+                self.assertEqual((out / "community.svg").read_bytes(), first_card)
 
     def test_zero_and_nonzero_render(self):
         row = m.snapshot([repo("spool")], "2026-12-28")

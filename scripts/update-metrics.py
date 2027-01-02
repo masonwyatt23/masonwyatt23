@@ -160,11 +160,9 @@ def main():
     prior = json.loads(HISTORY.read_text()) if HISTORY.exists() else []
     history = record(prior, current, now)
     svg = chart(history)
-    readme = ROOT / "README.md"
-    updated = markdown_summary(readme.read_text(), history, svg)
+    # Keep the public historical archive and chart, never rewrite the profile.
     HISTORY.write_text(json.dumps(history, indent=2) + "\n")
     (OUT / "community.svg").write_text(svg + "\n")
-    readme.write_text(updated)
 
 
 if __name__ == "__main__":
